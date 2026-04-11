@@ -57,8 +57,3 @@ variable "tags" {
   description = "Tags to apply to all resources"
   default     = {}
 }
-
-variable "sso_admin_role_arn" {
-  type        = string
-  description = "ARN of the SSO admin IAM role to grant EKS cluster admin access"
-}
