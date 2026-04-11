@@ -57,3 +57,8 @@ variable "tags" {
   description = "Tags to apply to all resources"
   default     = {}
 }
+
+variable "vpc_id" {
+  type        = string
+  description = "VPC ID for ALB controller"
+}
