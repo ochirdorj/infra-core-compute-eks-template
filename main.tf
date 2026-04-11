@@ -151,3 +151,23 @@ resource "aws_eks_addon" "vpc_cni" {
 
   tags = var.tags
 }
+
+# EKS ACCESS ENTRY — SSO ADMIN
+
+resource "aws_eks_access_entry" "sso_admin" {
+  cluster_name  = aws_eks_cluster.this.name
+  principal_arn = var.sso_admin_role_arn
+  type          = "STANDARD"
+
+  tags = var.tags
+}
+
+resource "aws_eks_access_policy_association" "sso_admin" {
+  cluster_name  = aws_eks_cluster.this.name
+  principal_arn = var.sso_admin_role_arn
+  policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+
+  access_scope {
+    type = "cluster"
+  }
+}
